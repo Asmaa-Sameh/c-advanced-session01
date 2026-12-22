@@ -1,0 +1,67 @@
+C# GENERICS: QUESTIONS AND ANSWERS 
+
+Q1: What is a generic class, and why use generics?
+It is a class written with a placeholder type, which is filled in when the class is used. The benefits are reuse across types, errors caught at compile time, fewer casts and boxing operations, and code that is easier to maintain.
+
+Q2: How does Container<T> work?
+The container keeps a single value of type T. You put a value in with Add and read it back with Get. A container created for integers therefore deals only with integers.
+
+Q3: What are multiple type parameters?
+They are two or more placeholders in the same generic type, and each can be a different type. In Pair<TKey, TValue>, the key might be a student's number and the value the student's name.
+
+Q4: What is a generic method, such as Swap<T>?
+It is a method that declares a type parameter of its own. Swap receives two variables by reference and exchanges their values, using a temporary variable to hold the first one during the exchange.
+
+Q5: How does FindMax<T> work?
+T must implement IComparable<T>, which provides CompareTo for comparing values. If the first value is larger than or equal to the second, it is returned. If not, the second is returned.
+
+Q6: What is a generic interface, such as IRepository<T>?
+It is an agreement about what a class must do, with the data type left open. A repository might require methods to add, find by ID and delete. Each class that implements it chooses the type.
+
+Q7: What is the struct constraint?
+It limits T to value types that cannot be null, for example int, double or your own struct.
+
+Q8: What is the class constraint?
+It limits T to reference types, such as string, arrays and classes. When nullable reference types are on, "class" expects non-nullable types and "class?" permits nullable ones as well.
+
+Q9: What is the new() constraint?
+It requires T to have a public constructor that takes no arguments, which allows the generic code to create instances of T.
+
+Q10: What is an interface constraint?
+It requires T to implement a particular interface, so the generic code can call that interface's members. A printer class, for instance, might accept only items that can print themselves.
+
+Q11: What is a base class constraint?
+It requires T to be a certain class or one of its subclasses. With Animal as the base, Dog qualifies, and the animal's members are available on it.
+
+Q12: How do you apply multiple constraints?
+Write them in a single "where" clause with commas between them. The order is class, struct or a base class first, then interfaces, and new() at the end. The struct and new() constraints cannot be used together, since a value type can always be created.
+
+Q13: What does default do?
+It produces the starting value for a type: zero for numbers, false for booleans, null for reference types, and for a struct, every field set to its own default.
+
+Q14: How does SafeList<T> work?
+It is a list with a safety check. Before reading an item, it confirms the index is within range. For a negative or too-large index, you get default rather than an exception.
+
+Q15: What is covariance (out)?
+It allows something that produces a specific type to stand in where a producer of a broader type is expected, such as a dog producer used as an animal producer. T may come out as a return value but may not go in as a parameter.
+
+Q16: What is contravariance (in)?
+It allows something that accepts a broad type to stand in where a consumer of a narrower type is expected. A handler for all animals can certainly handle dogs. T may go in as a parameter but may not be returned.
+
+Q17: How do they differ?
+Covariance uses "out", concerns values coming out, and converts from specific to general.
+Contravariance uses "in", concerns values going in, and converts from general to specific.
+In C#, both work only on generic interfaces and delegates, with reference types.
+
+Q18: How do static members work?
+Static members are not shared between different type arguments. Counter<int> has one count and Counter<string> has another.
+
+Q19: How can you inherit from a generic class?
+There are two ways. The child can lock in a type, such as a product repository that works only with strings, or remain generic and hand its own T to the parent.
+
+Q20: How does the expiring Cache<TKey, TValue> work?
+- A dictionary holds each value along with the time it expires. A key cannot be null.
+- Add stores a new item or overwrites an old one, and refuses durations of zero or less.
+- Get gives back the value, or default when the key is absent or out of date.
+- Contains tells you whether a still-valid item exists, while Remove erases it.
+- Out-of-date items are cleared only when someone accesses them, and the class is not safe for use by multiple threads at once.
